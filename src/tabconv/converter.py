@@ -14,7 +14,7 @@ TableFormat = Literal["csv", "json"]
 
 
 def _validate_delimiter(delimiter: str) -> None:
-    if len(delimiter) != 1 or delimiter in {'\r', '\n', '"'}:
+    if len(delimiter) != 1 or delimiter in {"\r", "\n", '"'}:
         raise ConversionError(
             "Delimiter must be one character other than a quote or newline."
         )
@@ -59,7 +59,9 @@ def csv_to_json(text: str, *, delimiter: str = ",") -> list[dict[str, str]]:
                 )
             records.append(dict(zip(headers, row, strict=True)))
     except csv.Error as exc:
-        raise ConversionError(f"Invalid CSV near line {reader.line_num}: {exc}") from exc
+        raise ConversionError(
+            f"Invalid CSV near line {reader.line_num}: {exc}"
+        ) from exc
 
     return records
 

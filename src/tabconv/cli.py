@@ -88,6 +88,9 @@ def _resolve_formats(args: argparse.Namespace) -> tuple[TableFormat, TableFormat
         else:
             target = _format_from_path(args.output, option="to")
 
+    if source == target:
+        raise ConversionError("Input and output formats must be different.")
+
     return source, target
 
 
@@ -96,7 +99,9 @@ def _read_input(path: str) -> str:
         try:
             return sys.stdin.read()
         except UnicodeError as exc:
-            raise ConversionError(f"Cannot decode standard input as UTF-8: {exc}.") from exc
+            raise ConversionError(
+                f"Cannot decode standard input as UTF-8: {exc}."
+            ) from exc
 
     try:
         return Path(path).read_text(encoding="utf-8-sig")
