@@ -1,0 +1,17 @@
+[project]
+name = "tabconv"
+version = "0.1.0"
+description = "Convert flat CSV tables and JSON arrays with a small, reliable CLI"
+readme = "README.md"
+authors = [
+    { name = "lbl-ustb", email = "200604305+lbl-ustb@users.noreply.github.com" }
+]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+tabconv = "tabconv.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
